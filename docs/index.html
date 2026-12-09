@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>足印心肺功能預測 Demo</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<header>
+  <h1>足印心肺功能預測</h1>
+  <span id="status" class="status">載入模型中…</span>
+</header>
+
+<main>
+  <section class="card" id="step-photo">
+    <h2>1. 拍攝或選擇足印照片</h2>
+    <p class="hint">整張腳印紙入鏡、正上方拍攝、腳趾朝上。</p>
+    <label class="btn primary">
+      📷 拍照 / 選照片
+      <input id="file" type="file" accept="image/*" capture="environment" hidden>
+    </label>
+    <button id="sample" class="btn">使用範例圖</button>
+    <label class="hint">速度
+      <select id="res">
+        <option value="448" selected>快速（448 px，建議）</option>
+        <option value="640">精細（640 px）</option>
+        <option value="320">最快（320 px）</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="card" id="step-seg" hidden>
+    <h2>2. 腳部分割與量測</h2>
+    <div class="canvas-wrap"><canvas id="view"></canvas></div>
+    <div class="row">
+      <label>比例尺
+        <select id="paper">
+          <option value="42">照片寬 = A3 紙長邊（42 cm）</option>
+          <option value="29.7">照片寬 = A4 紙長邊（29.7 cm）</option>
+          <option value="custom">自行校正（點兩點）</option>
+        </select>
+      </label>
+      <button id="calib" class="btn" hidden>點兩點校正</button>
+      <span id="scaleInfo" class="hint"></span>
+    </div>
+    <div class="row">
+      <button id="swap" class="btn">左右腳對調</button>
+      <span class="hint">L1 腳長｜L2 最寬處｜L3 腳跟寬（後 1/3 最寬）</span>
+    </div>
+    <p class="timing" id="timing"></p>
+  </section>
+
+  <section class="card" id="step-pred" hidden>
+    <h2>3. 確認數值並預測</h2>
+    <p class="hint">量測值可手動修改。</p>
+    <div class="grid" id="inputs"></div>
+    <button id="predict" class="btn primary">預測 FEV1 / FVC</button>
+    <div id="result" class="result" hidden></div>
+    <p id="warn" class="warn" hidden></p>
+  </section>
+
+  <p class="disclaimer">研究展示用途，非醫療診斷。模型：整腳 UNet（分割）＋ TabPFN 蒸餾 MLP 8→10→5→2（預測），全部在本機瀏覽器執行，照片不會上傳。</p>
+</main>
+
+<script src="vendor/ort.all.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

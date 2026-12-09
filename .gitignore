@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.pth
+*.onnx
+!docs/models/*.onnx
+!models/lung_student.onnx
